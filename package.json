@@ -1,0 +1,20 @@
+{
+  "name": "bilete-evenimente",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "workspaces": ["server", "client", "mail-simulator"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web,mail \"npm:dev -w server\" \"npm:dev -w client\" \"npm:dev -w mail-simulator\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "coverage": "npm run coverage -w server",
+    "db:create": "npm run db:create -w server",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "con:compare": "node scripts/comparatie-con.mjs"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" }
+}
